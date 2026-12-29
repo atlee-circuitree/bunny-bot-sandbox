@@ -16,17 +16,23 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 
-import frc.robot.commands.ExampleMotorToPosition;
-import frc.robot.constants.ExampleMotorConstants;
+//import frc.robot.commands.ExampleMotorToPosition;
+//import frc.robot.constants.ExampleMotorConstants;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
 
-import frc.robot.subsystems.ExampleEncoder;
-import frc.robot.subsystems.ExampleMotor;
+//import frc.robot.subsystems.ExampleEncoder;
+//import frc.robot.subsystems.ExampleMotor;
 // SCORE: put your import under this line
 import frc.robot.subsystems.ScoreEncoder;
+import frc.robot.subsystems.ScoreMotor;
+import frc.robot.constants.ScoreMotorConstants;
+//import frc.robot.constants.ScoreEncoderConstants;
+import frc.robot.commands.ScoreMotorToPosition;
+
 
 // FEED: put your import under this line
+
 
 public class RobotContainer {
     private double MaxSpeed = 1.0 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top speed
@@ -46,15 +52,16 @@ public class RobotContainer {
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
 
     /* Encoders. Each one is made here, one time only. */
-    public final ExampleEncoder exampleEncoder = new ExampleEncoder();
+    //public final ExampleEncoder exampleEncoder = new ExampleEncoder();
     // SCORE: make your encoder under this line
-    public final ScoreEncoder scoreEncoder = new ScoreEncoder();
+    public final ScoreEncoder ScoreEncoder = new ScoreEncoder();
 
     // FEED: make your encoder under this line
 
     /* Motors. Each one is made here, one time only. They go below the encoders they use. */
-    public final ExampleMotor exampleMotor = new ExampleMotor(exampleEncoder);
+    //public final ExampleMotor exampleMotor = new ExampleMotor(exampleEncoder);
     // SCORE: make your motor under this line
+    public final ScoreMotor ScoreMotor = new ScoreMotor(ScoreEncoder);
 
     // FEED: make your motor under this line
 
@@ -97,10 +104,11 @@ public class RobotContainer {
         Player1.leftBumper().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric));
 
         // Push A one time: the Example motor goes to its target and holds. Disable to stop it.
-        Player1.a().onTrue(
-            new ExampleMotorToPosition(exampleMotor, ExampleMotorConstants.TARGET_ANGLE_DEG));
+        //Player1.a().onTrue(
+          //  new ExampleMotorToPosition(exampleMotor, ExampleMotorConstants.TARGET_ANGLE_DEG));
         // SCORE: put your button under this line
-
+        Player1.x().whileTrue(
+            new ScoreMotorToPosition(ScoreMotor, ScoreMotorConstants.TARGET_ANGLE_DEG));
         // FEED: put your button under this line
 
         drivetrain.registerTelemetry(logger::telemeterize);

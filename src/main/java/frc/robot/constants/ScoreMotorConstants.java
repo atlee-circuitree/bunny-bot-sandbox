@@ -36,10 +36,10 @@ public final class ScoreMotorConstants {
     public static final double KG = 0.0;
 
     /** What the encoder angle reads when the arm is level with the floor. */
-    public static final double LEVEL_ANGLE_DEG = 0.0;
+    public static final double LEVEL_ANGLE_DEG = 53.0;
 
     /** The most volts the motor can ever get. Start low. The battery is 12. */
-    public static final double MAX_VOLTS = 2.0;
+    public static final double MAX_VOLTS = 8.0;
 
     /** How close counts as being at the target. */
     public static final double TOLERANCE_DEG = 2.0;
