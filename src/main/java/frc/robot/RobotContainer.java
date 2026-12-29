@@ -27,6 +27,7 @@ import frc.robot.subsystems.ExampleMotor;
 import frc.robot.subsystems.ScoreEncoder;
 
 // FEED: put your import under this line
+import frc.robot.subsystems.FeedEncoder;
 
 public class RobotContainer {
     private double MaxSpeed = 1.0 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top speed
@@ -51,6 +52,7 @@ public class RobotContainer {
     public final ScoreEncoder scoreEncoder = new ScoreEncoder();
 
     // FEED: make your encoder under this line
+    public final FeedEncoder feedEncoder = new FeedEncoder();
 
     /* Motors. Each one is made here, one time only. They go below the encoders they use. */
     public final ExampleMotor exampleMotor = new ExampleMotor(exampleEncoder);
