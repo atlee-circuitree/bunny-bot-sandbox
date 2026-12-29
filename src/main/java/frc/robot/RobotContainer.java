@@ -21,7 +21,7 @@ import frc.robot.subsystems.CommandSwerveDrivetrain;
 
 import frc.robot.subsystems.ExampleEncoder;
 // SCORE: put your import under this line
-
+import frc.robot.subsystems.ScoreEncoder;
 // FEED: put your import under this line
 
 public class RobotContainer {
@@ -44,7 +44,7 @@ public class RobotContainer {
        /* Encoders. Each one is made here, one time only. */
     public final ExampleEncoder exampleEncoder = new ExampleEncoder();
     // SCORE: make your encoder under this line
-
+    public final ScoreEncoder scoreEncoder = new ScoreEncoder();
     // FEED: make your encoder under this line
     
     public RobotContainer() {
