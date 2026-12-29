@@ -20,8 +20,8 @@ public final class ScoreEncoderConstants {
     public static final boolean INVERTED = false;
 
     /** The angle always stays between these two numbers. They must be exactly 360 apart. */
-    public static final double MIN_ANGLE_DEG = -90.0;
-    public static final double MAX_ANGLE_DEG = 270.0;
+    public static final double MIN_ANGLE_DEG = 6.0;
+    public static final double MAX_ANGLE_DEG = 83.0;
 
     /** Private so nobody can make a "new" one. This class only holds numbers. */
     private ScoreEncoderConstants() {}
