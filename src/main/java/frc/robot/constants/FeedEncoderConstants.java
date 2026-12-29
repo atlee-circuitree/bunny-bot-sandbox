@@ -23,13 +23,6 @@ public final class FeedEncoderConstants {
     public static final double MIN_ANGLE_DEG = -90.0;
     public static final double MAX_ANGLE_DEG = 270.0;
 
-<<<<<<< Updated upstream
-    private
-    FeedEncoderConstants() {}
-
-}
-=======
     /** Private so nobody can make a "new" one. This class only holds numbers. */
     private FeedEncoderConstants() {}
 }
->>>>>>> Stashed changes
