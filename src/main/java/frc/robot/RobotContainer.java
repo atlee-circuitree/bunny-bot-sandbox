@@ -16,13 +16,18 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 
+import frc.robot.commands.ExampleMotorToPosition;
+import frc.robot.constants.ExampleMotorConstants;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
 
-import frc.robot.subsystems.FeedEncoder;
+import frc.robot.subsystems.ExampleEncoder;
+import frc.robot.subsystems.ExampleMotor;
 // SCORE: put your import under this line
 import frc.robot.subsystems.ScoreEncoder;
+
 // FEED: put your import under this line
+import frc.robot.subsystems.FeedEncoder;
 
 public class RobotContainer {
     private double MaxSpeed = 1.0 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top speed
@@ -37,16 +42,24 @@ public class RobotContainer {
 
     private final Telemetry logger = new Telemetry(MaxSpeed);
 
-    private final CommandXboxController joystick = new CommandXboxController(0);
+    private final CommandXboxController Player1 = new CommandXboxController(0);
 
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
 
-       /* Encoders. Each one is made here, one time only. */
-    public final FeedEncoder FeedEncoder = new FeedEncoder();
+    /* Encoders. Each one is made here, one time only. */
+    public final ExampleEncoder exampleEncoder = new ExampleEncoder();
     // SCORE: make your encoder under this line
     public final ScoreEncoder scoreEncoder = new ScoreEncoder();
+
     // FEED: make your encoder under this line
-    
+    public final FeedEncoder feedEncoder = new FeedEncoder();
+
+    /* Motors. Each one is made here, one time only. They go below the encoders they use. */
+    public final ExampleMotor exampleMotor = new ExampleMotor(exampleEncoder);
+    // SCORE: make your motor under this line
+
+    // FEED: make your motor under this line
+
     public RobotContainer() {
         configureBindings();
     }
@@ -57,9 +70,9 @@ public class RobotContainer {
         drivetrain.setDefaultCommand(
             // Drivetrain will execute this command periodically
             drivetrain.applyRequest(() ->
-                drive.withVelocityX(-joystick.getLeftY() * MaxSpeed) // Drive forward with negative Y (forward)
-                    .withVelocityY(-joystick.getLeftX() * MaxSpeed) // Drive left with negative X (left)
-                    .withRotationalRate(-joystick.getRightX() * MaxAngularRate) // Drive counterclockwise with negative X (left)
+                drive.withVelocityX(-Player1.getLeftY() * MaxSpeed) // Drive forward with negative Y (forward)
+                    .withVelocityY(-Player1.getLeftX() * MaxSpeed) // Drive left with negative X (left)
+                    .withRotationalRate(-Player1.getRightX() * MaxAngularRate) // Drive counterclockwise with negative X (left)
             )
         );
 
@@ -70,20 +83,27 @@ public class RobotContainer {
             drivetrain.applyRequest(() -> idle).ignoringDisable(true)
         );
 
-        joystick.a().whileTrue(drivetrain.applyRequest(() -> brake));
-        joystick.b().whileTrue(drivetrain.applyRequest(() ->
-            point.withModuleDirection(new Rotation2d(-joystick.getLeftY(), -joystick.getLeftX()))
+        Player1.rightBumper().whileTrue(drivetrain.applyRequest(() -> brake)); // Moved from A
+        Player1.b().whileTrue(drivetrain.applyRequest(() ->
+            point.withModuleDirection(new Rotation2d(-Player1.getLeftY(), -Player1.getLeftX()))
         ));
 
         // Run SysId routines when holding back/start and X/Y.
         // Note that each routine should be run exactly once in a single log.
-        joystick.back().and(joystick.y()).whileTrue(drivetrain.sysIdDynamic(Direction.kForward));
-        joystick.back().and(joystick.x()).whileTrue(drivetrain.sysIdDynamic(Direction.kReverse));
-        joystick.start().and(joystick.y()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kForward));
-        joystick.start().and(joystick.x()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kReverse));
+        Player1.back().and(Player1.y()).whileTrue(drivetrain.sysIdDynamic(Direction.kForward));
+        Player1.back().and(Player1.x()).whileTrue(drivetrain.sysIdDynamic(Direction.kReverse));
+        Player1.start().and(Player1.y()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kForward));
+        Player1.start().and(Player1.x()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kReverse));
 
         // Reset the field-centric heading on left bumper press.
-        joystick.leftBumper().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric));
+        Player1.leftBumper().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric));
+
+        // Push A one time: the Example motor goes to its target and holds. Disable to stop it.
+        Player1.a().onTrue(
+            new ExampleMotorToPosition(exampleMotor, ExampleMotorConstants.TARGET_ANGLE_DEG));
+        // SCORE: put your button under this line
+
+        // FEED: put your button under this line
 
         drivetrain.registerTelemetry(logger::telemeterize);
     }
