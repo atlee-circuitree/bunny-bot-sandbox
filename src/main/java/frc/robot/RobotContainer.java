@@ -19,6 +19,11 @@ import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
 
+import frc.robot.subsystems.ExampleEncoder;
+// SCORE: put your import under this line
+
+// FEED: put your import under this line
+
 public class RobotContainer {
     private double MaxSpeed = 1.0 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top speed
     private double MaxAngularRate = RotationsPerSecond.of(0.75).in(RadiansPerSecond); // 3/4 of a rotation per second max angular velocity
@@ -36,6 +41,12 @@ public class RobotContainer {
 
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
 
+       /* Encoders. Each one is made here, one time only. */
+    public final ExampleEncoder exampleEncoder = new ExampleEncoder();
+    // SCORE: make your encoder under this line
+
+    // FEED: make your encoder under this line
+    
     public RobotContainer() {
         configureBindings();
     }
