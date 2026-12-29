@@ -8,7 +8,7 @@ import frc.robot.generated.TunerConstants;
 public final class ExampleEncoderConstants {
 
     /** CHANGE THIS to the encoder's CAN ID from Phoenix Tuner X. 0 is only a placeholder. */
-    public static final int CAN_ID = 27;
+    public static final int CAN_ID = 0;
 
     /** The same CAN bus the drivetrain uses. */
     public static final CANBus CAN_BUS = TunerConstants.kCANBus;
