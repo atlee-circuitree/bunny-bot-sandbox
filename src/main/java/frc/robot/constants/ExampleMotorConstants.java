@@ -20,8 +20,8 @@ public final class ExampleMotorConstants {
     public static final double TARGET_ANGLE_DEG = 45.0;
 
     /** The motor turns off outside of these. Set them a few degrees past where the arm can really go. */
-    public static final double MIN_ANGLE_DEG = -5.0;
-    public static final double MAX_ANGLE_DEG = 90.0;
+    public static final double MIN_ANGLE_DEG = 3.0;
+    public static final double MAX_ANGLE_DEG = 86.0;
 
     /** P: volts for each degree we are away from the target. This does most of the work. */
     public static final double KP = 0.1;
