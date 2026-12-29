@@ -14,7 +14,7 @@ public final class ScoreMotorConstants {
     public static final CANBus CAN_BUS = TunerConstants.kCANBus;
 
     /** Positive power must make the encoder angle go UP. Set to true if it goes down. */
-    public static final boolean INVERTED = false;
+    public static final boolean INVERTED = true;
 
     /** The angle the motor goes to when the button is pushed. Must be between MIN and MAX. */
     public static final double TARGET_ANGLE_DEG = 45.0;
@@ -24,7 +24,7 @@ public final class ScoreMotorConstants {
     public static final double MAX_ANGLE_DEG = 86.0;
 
     /** P: volts for each degree we are away from the target. This does most of the work. */
-    public static final double KP = 6.5;
+    public static final double KP = 0.5;
 
     /** I: slowly adds power if we get stuck close to the target. Leave at 0 until P is tuned. */
     public static final double KI = 0.0;
