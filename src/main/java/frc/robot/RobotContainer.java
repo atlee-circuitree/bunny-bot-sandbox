@@ -32,6 +32,7 @@ import frc.robot.commands.ScoreMotorToPosition;
 
 
 // FEED: put your import under this line
+import frc.robot.subsystems.FeedEncoder;
 
 
 public class RobotContainer {
@@ -57,6 +58,7 @@ public class RobotContainer {
     public final ScoreEncoder ScoreEncoder = new ScoreEncoder();
 
     // FEED: make your encoder under this line
+    public final FeedEncoder feedEncoder = new FeedEncoder();
 
     /* Motors. Each one is made here, one time only. They go below the encoders they use. */
     //public final ExampleMotor exampleMotor = new ExampleMotor(exampleEncoder);
