@@ -109,8 +109,11 @@ public class RobotContainer {
         //Player1.a().onTrue(
           //  new ExampleMotorToPosition(exampleMotor, ExampleMotorConstants.TARGET_ANGLE_DEG));
         // SCORE: put your button under this line
-        Player1.x().whileTrue(
-            new ScoreMotorToPosition(ScoreMotor, ScoreMotorConstants.TARGET_ANGLE_DEG));
+        //Player1.x().whileTrue(
+            //new ScoreMotorToPosition(ScoreMotor, ScoreMotorConstants.TARGET_ANGLE_DEG));
+        // Press X once: the pivot follows the target in Elastic. Press X again: stop.
+        Player1.x().toggleOnTrue(
+            new ScoreMotorToPosition(ScoreMotor, ScoreMotor::getTuningTargetDegrees));
         // FEED: put your button under this line
 
         drivetrain.registerTelemetry(logger::telemeterize);
