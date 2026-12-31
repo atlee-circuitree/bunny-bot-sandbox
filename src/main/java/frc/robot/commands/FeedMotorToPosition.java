@@ -1,16 +1,25 @@
 package frc.robot.commands;
 
+import java.util.function.DoubleSupplier;
+
 import edu.wpi.first.wpilibj2.command.Command;
 
 import frc.robot.subsystems.FeedMotor;
 
-/** Moves the Example motor to an angle, then holds it there. */
+/**
+ * Moves the Feed (intake) pivot to an angle, then holds it there.
+ *
+ * <p>Two ways to use it:
+ * <p>- A fixed angle: new FeedMotorToPosition(feedMotor, 70.0)
+ * <p>- A changing angle, like the Elastic box: new FeedMotorToPosition(feedMotor, feedMotor::getTuningTargetDegrees)
+ */
 public class FeedMotorToPosition extends Command {
 
     private final FeedMotor motor;
-    private final double targetDegrees;
+    private final DoubleSupplier targetDegrees;
 
-    public FeedMotorToPosition(FeedMotor motor, double targetDegrees) {
+    /** Go to an angle that can change while the command runs. */
+    public FeedMotorToPosition(FeedMotor motor, DoubleSupplier targetDegrees) {
         this.motor = motor;
         this.targetDegrees = targetDegrees;
 
@@ -18,10 +27,15 @@ public class FeedMotorToPosition extends Command {
         addRequirements(motor);
     }
 
+    /** Go to one fixed angle. */
+    public FeedMotorToPosition(FeedMotor motor, double targetDegrees) {
+        this(motor, () -> targetDegrees);
+    }
+
     // Runs every 20 ms while the command is on.
     @Override
     public void execute() {
-        motor.goToAngle(targetDegrees);
+        motor.goToAngle(targetDegrees.getAsDouble());
     }
 
     // Runs one time when the command stops, like when the robot is disabled.
@@ -31,6 +45,7 @@ public class FeedMotorToPosition extends Command {
     }
 
     // Never finish by itself. If it finished, the motor would let go and the arm would fall.
+    // In an auto, add .until(feedMotor::isAtTarget) or .withTimeout(...) when needed.
     @Override
     public boolean isFinished() {
         return false;
