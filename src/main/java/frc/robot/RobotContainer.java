@@ -16,13 +16,13 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 
-import frc.robot.commands.ExampleMotorToPosition;
-import frc.robot.constants.ExampleMotorConstants;
+import frc.robot.commands.FeedMotorToPosition;
+import frc.robot.constants.FeedMotorConstants;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
 
-import frc.robot.subsystems.ExampleEncoder;
-import frc.robot.subsystems.ExampleMotor;
+import frc.robot.subsystems.FeedEncoder;
+import frc.robot.subsystems.FeedMotor;
 // SCORE: put your import under this line
 import frc.robot.subsystems.ScoreEncoder;
 
@@ -47,7 +47,7 @@ public class RobotContainer {
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
 
     /* Encoders. Each one is made here, one time only. */
-    public final ExampleEncoder exampleEncoder = new ExampleEncoder();
+    public final FeedEncoder FeedEncoder = new FeedEncoder();
     // SCORE: make your encoder under this line
     public final ScoreEncoder scoreEncoder = new ScoreEncoder();
 
@@ -55,7 +55,7 @@ public class RobotContainer {
     public final FeedEncoder feedEncoder = new FeedEncoder();
 
     /* Motors. Each one is made here, one time only. They go below the encoders they use. */
-    public final ExampleMotor exampleMotor = new ExampleMotor(exampleEncoder);
+    public final FeedMotor FeedMotor = new FeedMotor(FeedEncoder);
     // SCORE: make your motor under this line
 
     // FEED: make your motor under this line
@@ -100,7 +100,7 @@ public class RobotContainer {
 
         // Push A one time: the Example motor goes to its target and holds. Disable to stop it.
         Player1.a().onTrue(
-            new ExampleMotorToPosition(exampleMotor, ExampleMotorConstants.TARGET_ANGLE_DEG));
+            new FeedMotorToPosition(FeedMotor, FeedMotorConstants.TARGET_ANGLE_DEG));
         // SCORE: put your button under this line
 
         // FEED: put your button under this line
