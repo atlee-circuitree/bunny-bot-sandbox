@@ -32,16 +32,16 @@ public final class ScoreMotorConstants {
     public static final double MAX_ANGLE_DEG = 80.0;
 
     /** (LIVE) P: volts for each degree we are away from the target. Start small. */
-    public static final double KP = 0.1;
+    public static final double KP = 0.2;
 
     /** (LIVE) I: slowly adds power if we stop a little short. Leave at 0 until P is tuned. */
     public static final double KI = 0.0;
 
     /** (LIVE) D: slows us down so we do not shoot past the target. Leave at 0 until P is tuned. */
-    public static final double KD = 0.0;
+    public static final double KD = 0.025;
 
     /** (LIVE) Gravity: the volts it takes to hold the arm still when it is level. Tune this FIRST. */
-    public static final double KG = 0.0;
+    public static final double KG = 0.2;
 
     /** What the encoder angle reads when the arm is level with the floor. */
     public static final double LEVEL_ANGLE_DEG = 53.0;
@@ -50,7 +50,7 @@ public final class ScoreMotorConstants {
      * (LIVE) Spring: extra volts DOWN for each degree below SPRING_START_DEG.
      * The coil spring pulls the arm up harder the closer it gets to 0. Leave at 0 if no spring.
      */
-    public static final double KSPRING = 0.0;
+    public static final double KSPRING = 0.1;
 
     /** The angle where the spring starts pulling. MEASURE: move the arm by hand, watch the coil. */
     public static final double SPRING_START_DEG = 70.0;
@@ -60,10 +60,10 @@ public final class ScoreMotorConstants {
 
     /** (LIVE) The most volts allowed UP and DOWN. Start low. The battery is 12. */
     public static final double MAX_VOLTS_UP = 3.0;
-    public static final double MAX_VOLTS_DOWN = 3.0;
+    public static final double MAX_VOLTS_DOWN = 6.0;
 
     /** How close counts as being at the target. */
-    public static final double TOLERANCE_DEG = 2.0;
+    public static final double TOLERANCE_DEG = 1.0;
 
     /** Current limits. These protect the motor and the gearbox. */
     public static final double STATOR_LIMIT_AMPS = 40.0;
