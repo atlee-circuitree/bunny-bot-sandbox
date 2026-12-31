@@ -33,6 +33,8 @@ import frc.robot.commands.ScoreMotorToPosition;
 
 // FEED: put your import under this line
 import frc.robot.subsystems.FeedEncoder;
+import frc.robot.subsystems.FeedMotor;
+import frc.robot.commands.FeedMotorToPosition;
 
 
 public class RobotContainer {
@@ -66,6 +68,7 @@ public class RobotContainer {
     public final ScoreMotor ScoreMotor = new ScoreMotor(ScoreEncoder);
 
     // FEED: make your motor under this line
+    public final FeedMotor feedMotor = new FeedMotor(feedEncoder);
 
     public RobotContainer() {
         configureBindings();
@@ -115,6 +118,9 @@ public class RobotContainer {
         Player1.x().toggleOnTrue(
             new ScoreMotorToPosition(ScoreMotor, ScoreMotor::getTuningTargetDegrees));
         // FEED: put your button under this line
+        // Press A once: the intake pivot follows the target in Elastic. Press A again: stop.
+        Player1.a().toggleOnTrue(
+            new FeedMotorToPosition(feedMotor, feedMotor::getTuningTargetDegrees));
 
         drivetrain.registerTelemetry(logger::telemeterize);
     }
