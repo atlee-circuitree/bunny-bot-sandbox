@@ -22,7 +22,7 @@ public final class FeedMotorConstants {
     public static final CANBus CAN_BUS = TunerConstants.kCANBus;
 
     /** Positive volts must make the encoder angle go UP. Set to true if it goes down. */
-    public static final boolean INVERTED = false;
+    public static final boolean INVERTED = true;
 
     /** (LIVE) The angle the pivot goes to. */
     public static final double TARGET_ANGLE_DEG = 45.0;
@@ -32,23 +32,23 @@ public final class FeedMotorConstants {
      * so the arm never gets "stuck" past a limit. MEASURE: read the encoder at both hard stops,
      * then set these 2 or 3 degrees INSIDE those readings.
      */
-    public static final double MIN_ANGLE_DEG = 3.0;
-    public static final double MAX_ANGLE_DEG = 80.0;
+    public static final double MIN_ANGLE_DEG = 1.0;
+    public static final double MAX_ANGLE_DEG = 160.0;
 
     /** (LIVE) P: volts for each degree we are away from the target. Start small. */
-    public static final double KP = 0.1;
+    public static final double KP = 0.2;
 
     /** (LIVE) I: slowly adds power if we stop a little short. Leave at 0 until P is tuned. */
     public static final double KI = 0.0;
 
     /** (LIVE) D: slows us down so we do not shoot past the target. Leave at 0 until P is tuned. */
-    public static final double KD = 0.0;
+    public static final double KD = 0.025;
 
     /** (LIVE) Gravity: the volts it takes to hold the arm still when it is level. Tune this FIRST. */
-    public static final double KG = 0.0;
+    public static final double KG = 0.1;
 
     /** What the encoder angle reads when the arm is level with the floor. MEASURE THIS. */
-    public static final double LEVEL_ANGLE_DEG = 0.0;
+    public static final double LEVEL_ANGLE_DEG = 146.0;
 
     /** (LIVE) Spring: the intake has NO spring, so leave this at 0. */
     public static final double KSPRING = 0.0;
